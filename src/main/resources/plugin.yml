@@ -1,0 +1,16 @@
+name: ServerTimeline
+version: '${project.version}'
+main: org.kylan1940.servertimeline.ServerTimeline
+api-version: '1.21'
+author: Kylan1940
+
+commands:
+  timeline:
+    description: View the server timeline
+    usage: /timeline
+    permission: servertimeline.view
+
+permissions:
+  servertimeline.view:
+    description: Allows viewing ServerTimeline events
+    default: op
