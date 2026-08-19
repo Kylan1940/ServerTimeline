@@ -45,7 +45,6 @@ public final class ServerTimeline extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new BlockEventListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ItemEventListener(this), this);
         Bukkit.getPluginManager().registerEvents(new EntityEventListener(this), this);
-        Bukkit.getPluginManager().registerEvents(new EntityEventListener(this), this);
 
         getCommand("timeline").setExecutor(new TimelineCommand(this));
         getCommand("timeline").setTabCompleter(new TimelineTabCompleter(this));
