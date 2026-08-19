@@ -7,7 +7,7 @@ author: Kylan1940
 commands:
   timeline:
     description: View the server timeline
-    usage: /timeline
+    usage: /timeline [page]
     permission: servertimeline.view
 
 permissions:

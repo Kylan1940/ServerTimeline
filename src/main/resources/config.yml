@@ -31,12 +31,13 @@ settings:
 timeline:
   # Automatically display new timeline events
   auto: true
+  # Number of events displayed per page
+  page-size: 10
 
 # Database configuration
 database:
   # Currently supported: sqlite
   type: "sqlite"
-
   # SQLite database filename
   file: "timeline.db"
 

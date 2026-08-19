@@ -3,6 +3,7 @@ package org.kylan1940.servertimeline;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.kylan1940.servertimeline.command.TimelineCommand;
+import org.kylan1940.servertimeline.command.TimelineTabCompleter;
 import org.kylan1940.servertimeline.listener.BlockEventListener;
 import org.kylan1940.servertimeline.listener.EntityEventListener;
 import org.kylan1940.servertimeline.listener.ItemEventListener;
@@ -46,9 +47,8 @@ public final class ServerTimeline extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(new EntityEventListener(this), this);
         Bukkit.getPluginManager().registerEvents(new EntityEventListener(this), this);
 
-        TimelineCommand timelineCommand = new TimelineCommand(this);
-
-        getCommand("timeline").setExecutor(timelineCommand);
+        getCommand("timeline").setExecutor(new TimelineCommand(this));
+        getCommand("timeline").setTabCompleter(new TimelineTabCompleter(this));
 
         getLogger().info("ServerTimeline has been enabled!");
     }

@@ -183,6 +183,131 @@ public class SQLiteStorage implements Storage {
     }
 
     @Override
+    public List<TimelineEvent> getEvents(int limit, int offset) {
+
+        List<TimelineEvent> events = new ArrayList<>();
+
+        String sql = """
+            SELECT
+                timestamp,
+                type,
+                player_uuid,
+                player_name,
+                world,
+                x,
+                y,
+                z,
+                data
+            FROM events
+            ORDER BY id DESC
+            LIMIT ? OFFSET ?
+            """;
+
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)
+        ) {
+            statement.setInt(1, limit);
+            statement.setInt(2, offset);
+
+            try (var resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    String uuidString = resultSet.getString("player_uuid");
+                    UUID uuid = uuidString != null ? UUID.fromString(uuidString) : null;
+
+                    Integer x = (Integer) resultSet.getObject("x");
+                    Integer y = (Integer) resultSet.getObject("y");
+                    Integer z = (Integer) resultSet.getObject("z");
+
+                    events.add(
+                            new TimelineEvent(
+                                    resultSet.getLong("timestamp"),
+                                    EventType.valueOf(
+                                            resultSet.getString("type")
+                                    ),
+                                    uuid,
+                                    resultSet.getString("player_name"),
+                                    resultSet.getString("world"),
+                                    x,
+                                    y,
+                                    z,
+                                    resultSet.getString("data")
+                            )
+                    );
+                }
+            }
+        } catch (SQLException | IllegalArgumentException exception) {
+            plugin.getLogger().severe("Failed to load timeline events!");
+            exception.printStackTrace();
+        }
+        return events;
+    }
+
+    @Override
+    public List<TimelineEvent> getEventsByType(
+            EventType type,
+            int limit,
+            int offset
+    ) {
+
+        List<TimelineEvent> events = new ArrayList<>();
+
+        String sql = """
+            SELECT
+                timestamp,
+                type,
+                player_uuid,
+                player_name,
+                world,
+                x,
+                y,
+                z,
+                data
+            FROM events
+            WHERE type = ?
+            ORDER BY id DESC
+            LIMIT ? OFFSET ?
+            """;
+
+        try (
+                Connection connection = getConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)
+        ) {
+            statement.setString(1, type.name());
+            statement.setInt(2, limit);
+            statement.setInt(3, offset);
+
+            try (var resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    String uuidString = resultSet.getString("player_uuid");
+                    UUID uuid = uuidString != null ? UUID.fromString(uuidString) : null;
+
+                    events.add(
+                            new TimelineEvent(
+                                    resultSet.getLong("timestamp"),
+                                    EventType.valueOf(
+                                            resultSet.getString("type")
+                                    ),
+                                    uuid,
+                                    resultSet.getString("player_name"),
+                                    resultSet.getString("world"),
+                                    (Integer) resultSet.getObject("x"),
+                                    (Integer) resultSet.getObject("y"),
+                                    (Integer) resultSet.getObject("z"),
+                                    resultSet.getString("data")
+                            )
+                    );
+                }
+            }
+
+        } catch (SQLException | IllegalArgumentException exception) {
+            plugin.getLogger().severe("Failed to load filtered timeline events!");
+            exception.printStackTrace();
+        }
+        return events;
+    }
+
+    @Override
     public void deleteOldEvents(int days) {
 
         if (days <= 0) {

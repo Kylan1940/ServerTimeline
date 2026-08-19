@@ -31,6 +31,33 @@ public class TimelineManager {
         eventQueue.add(event);
     }
 
+    public List<TimelineEvent> getEvents(int page, int pageSize) {
+
+        if (page < 1) {
+            page = 1;
+        }
+
+        int offset = (page - 1) * pageSize;
+
+        return storage.getEvents(pageSize, offset);
+    }
+
+    public List<TimelineEvent> getEventsByType(
+            EventType type,
+            int page,
+            int pageSize
+    ) {
+        if (page < 1) {
+            page = 1;
+        }
+        int offset = (page - 1) * pageSize;
+        return storage.getEventsByType(
+                type,
+                pageSize,
+                offset
+        );
+    }
+
     public List<TimelineEvent> getRecentEvents(int limit) {
         return storage.getRecentEvents(limit);
     }
