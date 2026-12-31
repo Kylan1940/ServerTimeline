@@ -13,13 +13,10 @@
 # ===========================================================================
 
 # ServerTimeline CONFIGURATION
-#
-# HELP:
-# & for color and special symbols
 
 # Config Version
 # DON'T CHANGE THIS!!!
-config-version: 1
+config-version: 2
 
 # General plugin settings
 settings:
@@ -49,6 +46,7 @@ logging:
     death: true
   block:
     break: true
+    ore-break: true
     place: true
   item:
     pickup: false

@@ -7,6 +7,7 @@ public enum EventType {
     PLAYER_DEATH,
 
     BLOCK_BREAK,
+    ORE_BREAK,
     BLOCK_PLACE,
 
     ITEM_PICKUP,

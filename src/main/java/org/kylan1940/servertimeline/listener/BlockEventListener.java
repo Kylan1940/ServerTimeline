@@ -21,12 +21,37 @@ public class BlockEventListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
-        if (!plugin.getConfig().getBoolean("logging.block.break", true)) {
-            return;
-        }
 
         Player player = event.getPlayer();
         Block block = event.getBlock();
+
+        boolean isOre = block.getType().name().endsWith("_ORE") || block.getType().name().equals("ANCIENT_DEBRIS");
+
+        if (isOre) {
+
+            if (!plugin.getConfig().getBoolean("logging.block.ore_break", true)) {
+                return;
+            }
+
+            TimelineEvent timelineEvent = new TimelineEvent(
+                    System.currentTimeMillis(),
+                    EventType.ORE_BREAK,
+                    player.getUniqueId(),
+                    player.getName(),
+                    block.getWorld().getName(),
+                    block.getX(),
+                    block.getY(),
+                    block.getZ(),
+                    block.getType().name()
+            );
+
+            plugin.getTimelineManager().record(timelineEvent);
+            return;
+        }
+
+        if (!plugin.getConfig().getBoolean("logging.block.break", true)) {
+            return;
+        }
 
         TimelineEvent timelineEvent = new TimelineEvent(
                 System.currentTimeMillis(),
