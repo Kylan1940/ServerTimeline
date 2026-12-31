@@ -3,6 +3,10 @@
 # Description
 ServerTimeline is a Minecraft Java Server plugin that records, stores, and displays server events such as player activity, block changes, item activity, and entity kills. If you have a question, please make an [issue](https://github.com/Kylan1940/ServerTimeline/issues/new).
 
+# Changelogs [1.1.0]
+>- Added Ore Timeline
+>- Changed Configuration
+
 # Features
 >- Simple
 >- Configuration
