@@ -20,10 +20,11 @@ ServerTimeline is a Minecraft Java Server plugin that records, stores, and displ
 # Download
 | Version | JAR                                                                                                      | Minecraft Support | Software Support                                              |
 |---------|----------------------------------------------------------------------------------------------------------|-------------------|---------------------------------------------------------------|
+| 1.1.0   | [DOWNLOAD](https://github.com/Kylan1940/ServerTimeline/releases/download/1.1.0/ServerTimeline-1.1.0.jar) | 1.21 - 26.0+      | Paper, Spigot, CraftBukkit, Folia, Purpur, Pufferfish, Leaves |
 | 1.0.0   | [DOWNLOAD](https://github.com/Kylan1940/ServerTimeline/releases/download/1.0.0/ServerTimeline-1.0.0.jar) | 1.21 - 26.0+      | Paper, Spigot, CraftBukkit, Folia, Purpur, Pufferfish, Leaves |
 
 # Installation
-1. Download the [plugin](https://github.com/Kylan1940/ServerTimeline/releases/download/1.0.0/ServerTimeline-1.0.0.jar)
+1. Download the [plugin](https://github.com/Kylan1940/ServerTimeline/releases/download/1.1.0/ServerTimeline-1.1.0.jar)
 2. Put the plugin into the **plugins** folder
 3. Restart the server
 

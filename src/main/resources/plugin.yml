@@ -1,5 +1,5 @@
 name: ServerTimeline
-version: '${project.version}'
+version: '1.1.0'
 main: org.kylan1940.servertimeline.ServerTimeline
 api-version: '1.21'
 author: Kylan1940
